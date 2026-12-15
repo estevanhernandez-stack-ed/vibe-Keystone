@@ -13,7 +13,7 @@ The plugin ships two skills, which run as slash commands. It has no `commands/` 
 | Command | What it does |
 | --- | --- |
 | `/keystone` (or `/vibe-keystone:keystone`) | Inventory the repo, interview for tenant context, gate each line, and write the root `CLAUDE.md` |
-| `/vibe-keystone:evolve-keystone` | Read the opt-in capture log and propose edits to the skeleton and repo-type classifier. Nothing auto-applies |
+| `/vibe-keystone:evolve-keystone` | Read the opt-in capture log and propose edits to the skeleton and repo-type classifier. It needs at least 5 entries. Nothing auto-applies |
 
 ## What is in this folder
 
@@ -30,6 +30,7 @@ Everything is local. The privacy policy states that the plugin makes no outbound
 - `CLAUDE.md` at your repo root: the output.
 - `~/.claude/profiles/builder.json`: read only, to honor your persona and voice preferences.
 - `~/.claude/plugins/data/vibe-keystone/captures.jsonl`: an opt-in log, off by default. It is written only if you say yes at the end of a run. It holds structural notes (repo type, sections kept or dropped, line count) and never code, file paths, or repo names.
+- `proposed-changes.md` at the repo root: where `/vibe-keystone:evolve-keystone` writes its proposals.
 
 Full statement: [PRIVACY.md](https://github.com/estevanhernandez-stack-ed/vibe-Keystone/blob/main/PRIVACY.md).
 
